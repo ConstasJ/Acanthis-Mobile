@@ -30,6 +30,8 @@ class DeviceKindTest {
         assertEquals(DeviceKind.EREADER, DeviceKind.resolveDisplayKind("unknown", "Kobo Clara 2E"))
         assertEquals(DeviceKind.EREADER, DeviceKind.resolveDisplayKind("unknown", "BOOX Palma"))
         assertEquals(DeviceKind.EREADER, DeviceKind.resolveDisplayKind("unknown", "My EReader Device"))
+        assertEquals(DeviceKind.EREADER, DeviceKind.resolveDisplayKind("unknown", "My e-reader"))
+        assertEquals(DeviceKind.EREADER, DeviceKind.resolveDisplayKind("unknown", "文石电纸书"))
     }
 
     @Test

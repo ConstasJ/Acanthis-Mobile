@@ -7,7 +7,7 @@ object DeviceKind {
     const val UNKNOWN = "unknown"
 
     private val ereaderLabelRegex = Regex(
-        pattern = """\b(kindle|kobo|koreader|boox|ereader|oasis|paperwhite)\b""",
+        pattern = """\b(kindle|kobo|koreader|boox|ereader|e-reader|oasis|paperwhite)\b|电纸书""",
         option = RegexOption.IGNORE_CASE,
     )
     private val desktopLabelRegex = Regex(
