@@ -154,10 +154,14 @@ class HistoryViewModelTest {
     fun deviceKindResolutionPrefersExplicitKindAndFallsBackToDeviceLabel() {
         assertEquals("desktop", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("desktop", "Pixel 9"))
         assertEquals("mobile", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("mobile", "Windows 11"))
+        assertEquals("ereader", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("ereader", "Pixel 9"))
         assertEquals("desktop", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("unknown", "Desktop Web"))
         assertEquals("desktop", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind(null, "Windows 11"))
         assertEquals("mobile", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("unknown", "iOS Web"))
         assertEquals("mobile", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("unknown", "Google Pixel 8"))
+        assertEquals("ereader", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("unknown", "Kindle Oasis 1"))
+        assertEquals("ereader", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind(null, "KOReader"))
+        assertEquals("ereader", io.acanthis.app.core.platform.DeviceKind.resolveDisplayKind("unknown", "BOOX Palma"))
     }
 
     private fun sampleProgress(

@@ -303,14 +303,14 @@ private fun HistoryRowCard(
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
                         )
-                        val isDesktop = item.deviceKind == DeviceKind.DESKTOP
+                        val (deviceIcon, deviceDesc) = when (item.deviceKind) {
+                            DeviceKind.DESKTOP -> Icons.Rounded.Computer to "PC 设备"
+                            DeviceKind.EREADER -> Icons.AutoMirrored.Rounded.MenuBook to "电纸书"
+                            else -> Icons.Rounded.Smartphone to "移动设备"
+                        }
                         Icon(
-                            imageVector = if (isDesktop) {
-                                Icons.Rounded.Computer
-                            } else {
-                                Icons.Rounded.Smartphone
-                            },
-                            contentDescription = if (isDesktop) "PC 设备" else "移动设备",
+                            imageVector = deviceIcon,
+                            contentDescription = deviceDesc,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(13.dp),
                         )
